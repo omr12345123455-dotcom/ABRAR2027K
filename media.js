@@ -96,7 +96,13 @@ async function loadMedia() {
     }
     renderMedia({ photos: [], songs: [], videos: [] });
   } catch (error) {
-    console.error("Could not load love media.", error);
+    try {
+      const stored = localStorage.getItem("abrar-love-media-v1");
+      if (stored) renderMedia(JSON.parse(stored));
+      else renderMedia({ photos: [], songs: [], videos: [] });
+    } catch (storageError) {
+      console.error("Could not load love media.", storageError);
+    }
   }
 }
 
@@ -118,10 +124,13 @@ mediaUploader.addEventListener("submit", async (event) => {
 
   mediaStatus.textContent = "عم نحفظ ذكرياتكم وأغانيكم…";
   mediaStatus.dataset.error = "false";
+  let compressedPhotos = [];
+  let encodedSongs = [];
+  let encodedVideos = [];
   try {
-    const compressedPhotos = await Promise.all(photos.map(compressPhoto));
-    const encodedSongs = await Promise.all(songs.map(readFile));
-    const encodedVideos = await Promise.all(videos.map(readFile));
+    compressedPhotos = await Promise.all(photos.map(compressPhoto));
+    encodedSongs = await Promise.all(songs.map(readFile));
+    encodedVideos = await Promise.all(videos.map(readFile));
     const response = await fetch("/api/love-media", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -131,9 +140,17 @@ mediaUploader.addEventListener("submit", async (event) => {
     renderMedia({ photos: compressedPhotos, songs: encodedSongs, videos: encodedVideos });
     mediaStatus.textContent = "تم حفظ الصور والأغاني والفيديوهات على الموقع 🤍";
   } catch (error) {
-    console.error("Could not save love media.", error);
-    mediaStatus.textContent = "تعذّر الحفظ. اختاري ملفات أصغر وحاولي مرة ثانية.";
-    mediaStatus.dataset.error = "true";
+    try {
+      const payload = { photos: compressedPhotos, songs: encodedSongs, videos: encodedVideos };
+      localStorage.setItem("abrar-love-media-v1", JSON.stringify(payload));
+      renderMedia(payload);
+      mediaStatus.textContent = "تم حفظ الوسائط على هذا الجهاز 🤍";
+      mediaStatus.dataset.error = "false";
+    } catch (storageError) {
+      console.error("Could not save love media.", storageError);
+      mediaStatus.textContent = "تعذّر الحفظ. اختاري ملفات أصغر وحاولي مرة ثانية.";
+      mediaStatus.dataset.error = "true";
+    }
   }
 });
 

@@ -57,9 +57,14 @@ async function saveDrawing(message = "") {
     if (!response.ok) throw new Error(`Server returned ${response.status}`);
     if (message) status.textContent = message;
   } catch (error) {
-    console.error("Could not save drawing.", error);
-    status.textContent = "تعذّر حفظ الرسم؛ جرّبي بعد ثانية.";
-    status.dataset.error = "true";
+    try {
+      localStorage.setItem("abrar-drawing-v1", JSON.stringify({ strokes }));
+      if (message) status.textContent = `${message} (محفوظ على هذا الجهاز)`;
+    } catch (storageError) {
+      console.error("Could not save drawing.", storageError);
+      status.textContent = "تعذّر حفظ الرسم؛ جرّبي بعد ثانية.";
+      status.dataset.error = "true";
+    }
   }
 }
 
@@ -70,14 +75,25 @@ function sameDrawing(left, right) {
 async function loadDrawing() {
   try {
     const response = await fetch("/api/drawing", { cache: "no-store" });
-    if (!response.ok) return;
+    if (!response.ok) throw new Error(`Server returned ${response.status}`);
     const payload = await response.json();
     if (Array.isArray(payload.strokes) && !sameDrawing(strokes, payload.strokes)) {
       strokes = payload.strokes;
       redraw();
     }
   } catch (error) {
-    console.error("Could not load drawing.", error);
+    try {
+      const stored = localStorage.getItem("abrar-drawing-v1");
+      if (stored) {
+        const payload = JSON.parse(stored);
+        if (Array.isArray(payload.strokes) && !sameDrawing(strokes, payload.strokes)) {
+          strokes = payload.strokes;
+          redraw();
+        }
+      }
+    } catch (storageError) {
+      console.error("Could not load drawing.", storageError);
+    }
   }
 }
 

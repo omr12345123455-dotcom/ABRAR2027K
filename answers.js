@@ -69,8 +69,34 @@ answerForm.addEventListener("submit", async (event) => {
     renderAnswers(payload.answers);
     setAnswerStatus("انفتحت أجوبتها مباشرة.");
   } catch (error) {
-    console.error("Could not load saved answers.", error);
-    setAnswerStatus("تعذّر جلب الإجابات. تأكد أن الموقع والخادم يعملان.", true);
+    try {
+      const stored = localStorage.getItem("abrar-gift-answers-v1");
+      const sharedResponse = await fetch("./shared-answers.json", { cache: "no-store" });
+      const sharedPayload = sharedResponse.ok ? await sharedResponse.json() : null;
+      if (stored) {
+        const answers = JSON.parse(stored);
+        if (sharedResponse.ok) {
+          if (Array.isArray(sharedPayload.answers) && Array.isArray(answers)) {
+            const entries = sharedPayload.answers.map((entry, index) => ({
+              question: entry.question,
+              answer: typeof answers[index] === "string" ? answers[index] : entry.answer
+            }));
+            renderAnswers(entries);
+            setAnswerStatus("انفتحت إجاباتكِ المحفوظة على هذا الجهاز.");
+            return;
+          }
+        }
+      }
+      if (sharedPayload && Array.isArray(sharedPayload.answers)) {
+        renderAnswers(sharedPayload.answers);
+        setAnswerStatus("انفتحت الإجابات المحفوظة في النسخة.");
+        return;
+      }
+      throw error;
+    } catch (fallbackError) {
+      console.error("Could not load saved answers.", fallbackError);
+      setAnswerStatus("تعذّر جلب الإجابات على هذا الرابط.", true);
+    }
   } finally {
     submitButton.disabled = false;
   }
