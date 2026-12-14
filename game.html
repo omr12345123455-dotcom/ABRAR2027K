@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100d0b">
+  <title>صراحة وجرأة | أبرار وزعمران</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="interior-page">
+  <div class="page-grain" aria-hidden="true"></div>
+  <header class="site-header">
+    <a class="wordmark" href="index.html" aria-label="العودة للرئيسية"><span class="wordmark-symbol">A</span><span>إلى <b class="heart-name">أبرار</b></span></a>
+    <nav class="site-nav" aria-label="التنقل الرئيسي">
+      <a href="rose.html">الوردة</a><a href="story.html">الحكاية</a><a href="questions.html">١٠٠ سؤال</a><a href="game.html" aria-current="page">الصراحة والجرأة</a>
+    </nav>
+    <span class="header-edition">لعبة / للحظاتنا</span>
+  </header>
+
+  <main class="content-shell game-shell">
+    <a class="back-link" href="index.html">← العودة إلى الهدية</a>
+    <section class="page-intro game-intro">
+      <p class="eyebrow">أبرار <span class="tiny-heart">♥</span> زعمران</p>
+      <h1>صراحة،<br><em>أو جرأة؟</em></h1>
+      <p>اختاروا دوركم، اقلبوا الكرت، وخلوا المكالمة أغرب وأحلى من المرة اللي قبلها.</p>
+    </section>
+
+    <section class="game-board" aria-live="polite">
+      <div class="player-switch" aria-label="اختيار الدور">
+        <button class="player-button active" type="button" data-player="أبرار"><span>♥</span> دور أبرار</button>
+        <button class="player-button" type="button" data-player="زعمران"><span>◆</span> دور زعمران</button>
+      </div>
+
+      <div class="game-card" id="game-card">
+        <p class="game-type" id="game-type">جاهزين؟</p>
+        <h2 id="game-text">اختاروا صراحة أو جرأة…</h2>
+        <p class="game-player" id="game-player">دور أبرار</p>
+      </div>
+
+      <div class="luck-wheel-zone" aria-label="عجلة اختيار الدور">
+        <div class="luck-wheel-wrap">
+          <div class="luck-pointer" aria-hidden="true">▼</div>
+          <canvas class="luck-wheel" id="luck-wheel" width="360" height="360"></canvas>
+        </div>
+        <button class="lux-button" id="wheel-button" type="button">مين عليه الدور؟ <span>↻</span></button>
+      </div>
+
+      <div class="game-actions">
+        <button class="lux-button truth-button" id="truth-button" type="button">صراحة <span>؟</span></button>
+        <button class="outline-button dare-button" id="dare-button" type="button">جرأة <span>✦</span></button>
+        <button class="quiet-button" id="random-button" type="button">مفاجأة <span>↻</span></button>
+      </div>
+
+      <p class="game-message" id="game-message"></p>
+    </section>
+  </main>
+
+  <footer class="site-footer"><span>لعبة صغيرة، حكاية كبيرة بـ <b class="heart-name">أبرار</b></span><a href="index.html">إلى <b class="heart-name">أبرار</b> ←</a></footer>
+  <script src="game.js"></script>
+</body>
+</html>

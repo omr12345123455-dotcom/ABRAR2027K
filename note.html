@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100d0b">
+  <title>رسالة خاصة | إلى أبرار</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="interior-page">
+  <div class="page-grain" aria-hidden="true"></div>
+  <header class="site-header">
+    <a class="wordmark" href="index.html" aria-label="العودة للرئيسية"><span class="wordmark-symbol">A</span><span>إلى <b class="heart-name">أبرار</b></span></a>
+    <nav class="site-nav" aria-label="التنقل الرئيسي">
+      <a href="rose.html">الوردة</a><a href="story.html">الحكاية</a><a href="questions.html">١٠٠ سؤال</a><a href="game.html">الصراحة والجرأة</a><a href="note.html" aria-current="page">رسالة</a>
+    </nav>
+    <span class="header-edition">رسالة / ٠١</span>
+  </header>
+
+  <main class="content-shell note-shell">
+    <a class="back-link" href="index.html">← العودة إلى الهدية</a>
+    <section class="page-intro">
+      <p class="eyebrow">ما بينقرأ إلا بالرمز</p>
+      <h1>كلام من القلب،<br><em>إلنا وبس.</em></h1>
+      <p>اكتب رسالة، شفّرها على جهازك، وشارك الرابط مع أبرار. الرمز لا يُحفظ ولا يُرسل مع الرابط.</p>
+    </section>
+
+    <form class="note-composer simple-form" id="note-form">
+      <label for="note-message">رسالتك لأبرار</label>
+      <textarea id="note-message" rows="7" maxlength="4000" placeholder="اكتب اللي بقلبك…" required></textarea>
+      <label for="note-password">الرمز الذي اتفقتما عليه</label>
+      <input id="note-password" type="password" minlength="6" autocomplete="off" placeholder="لا يُحفظ بعد التشفير" required>
+      <button class="lux-button" type="submit">شفّر الرسالة وأنشئ رابطها <span>↗</span></button>
+      <p class="form-status" id="note-status" aria-live="polite"></p>
+      <div class="share-result" id="share-result" hidden>
+        <label for="share-link">الرابط المشفّر</label>
+        <input id="share-link" type="text" readonly>
+        <button class="outline-button" id="copy-link" type="button">انسخ الرابط</button>
+        <p class="subtle-copy">أرسل الرابط، والرمز برسالة منفصلة. أي شخص يملك الاثنين يستطيع فتح الرسالة.</p>
+      </div>
+    </form>
+
+    <form class="note-unlock simple-form" id="unlock-form" hidden>
+      <p class="eyebrow">رسالة خاصة وصلت إليك</p>
+      <label for="unlock-password">أدخلي الرمز المتفق عليه</label>
+      <input id="unlock-password" type="password" autocomplete="off" required>
+      <button class="lux-button" type="submit">افتحي الرسالة <span>↙</span></button>
+      <p class="form-status" id="unlock-status" aria-live="polite"></p>
+      <blockquote class="decrypted-note" id="decrypted-note" hidden></blockquote>
+    </form>
+
+    <p class="privacy-note">الرسالة لا تُرفع إلى خادم. إذا ضاع الرمز، لا يمكن استعادة النص الأصلي. الرمز القصير قد يكون أسهل للتخمين؛ عبارة أطول تحميها أفضل.</p>
+  </main>
+  <footer class="site-footer"><span>كلماتك تبقى لكما</span><a href="index.html">إلى <b class="heart-name">أبرار</b> ←</a></footer>
+  <script src="vault.js"></script>
+  <script src="note.js"></script>
+</body>
+</html>

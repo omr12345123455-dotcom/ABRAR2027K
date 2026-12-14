@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 640" fill="none">
+  <defs>
+    <radialGradient id="halo" cx="0" cy="0" r="1" gradientTransform="matrix(0 240 -185 0 240 247)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#9B3447" stop-opacity=".2"/>
+      <stop offset="1" stop-color="#9B3447" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="petalA" x1="147" x2="312" y1="115" y2="337" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#D89188"/>
+      <stop offset=".35" stop-color="#9E3D4D"/>
+      <stop offset="1" stop-color="#42111E"/>
+    </linearGradient>
+    <linearGradient id="petalB" x1="179" x2="325" y1="136" y2="317" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E5A59A"/>
+      <stop offset=".42" stop-color="#B6535A"/>
+      <stop offset="1" stop-color="#681D2C"/>
+    </linearGradient>
+    <linearGradient id="petalC" x1="194" x2="287" y1="174" y2="305" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#D6817B"/>
+      <stop offset=".48" stop-color="#9F3548"/>
+      <stop offset="1" stop-color="#511321"/>
+    </linearGradient>
+    <linearGradient id="petalLight" x1="177" x2="238" y1="150" y2="264" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F2B8A7"/>
+      <stop offset=".5" stop-color="#C6686C"/>
+      <stop offset="1" stop-color="#7E2335"/>
+    </linearGradient>
+    <linearGradient id="stem" x1="225" x2="259" y1="299" y2="600" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#819075"/>
+      <stop offset=".28" stop-color="#455D4A"/>
+      <stop offset="1" stop-color="#24382F"/>
+    </linearGradient>
+    <linearGradient id="leaf" x1="137" x2="270" y1="372" y2="438" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7F9276"/>
+      <stop offset=".46" stop-color="#485E4C"/>
+      <stop offset="1" stop-color="#263B32"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="92" x2="390" y1="190" y2="503" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E5CB94" stop-opacity=".7"/>
+      <stop offset="1" stop-color="#E5CB94" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="soft-shadow" x="49" y="52" width="382" height="563" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="13"/>
+    </filter>
+  </defs>
+  <ellipse cx="240" cy="262" fill="url(#halo)" rx="190" ry="237"/>
+  <ellipse cx="240" cy="588" fill="#060605" opacity=".34" rx="76" ry="14" filter="url(#soft-shadow)"/>
+
+  <path d="M239 295c-2 82 12 183 15 291" stroke="#1D2E27" stroke-linecap="round" stroke-width="19"/>
+  <path d="M239 295c-2 82 12 183 15 291" stroke="url(#stem)" stroke-linecap="round" stroke-width="12"/>
+  <path d="M245 365c-31 16-57 29-78 48" stroke="#A8B098" stroke-linecap="round" stroke-opacity=".48" stroke-width="1.5"/>
+  <path d="M251 445c30-16 56-27 79-31" stroke="#A8B098" stroke-linecap="round" stroke-opacity=".42" stroke-width="1.5"/>
+  <path d="M173 413c-43-31-78-26-102-5 25 36 62 47 102 5Z" fill="url(#leaf)" stroke="#A1AA91" stroke-opacity=".46"/>
+  <path d="M259 417c45-47 83-49 112-32-21 46-61 66-112 32Z" fill="url(#leaf)" stroke="#A1AA91" stroke-opacity=".46"/>
+  <path d="M76 408c31 5 61 7 94 5M265 414c30-16 62-27 99-29" stroke="#D3D3B7" stroke-opacity=".44" stroke-width="1.2"/>
+
+  <path d="M196 270c-17 26-21 52-13 78 21-11 38-25 51-43" fill="#374A37" stroke="#9AA183" stroke-opacity=".35"/>
+  <path d="M284 267c19 25 26 49 19 77-22-9-40-21-55-39" fill="#2D4032" stroke="#9AA183" stroke-opacity=".35"/>
+  <path d="M220 286c-3 34 3 55 20 73 18-21 23-42 17-70" fill="#40533D"/>
+
+  <g stroke="#551725" stroke-opacity=".62" stroke-width="1.4">
+    <path d="M238 280c-35-16-76-48-77-90-1-35 22-57 52-46 26 10 39 40 34 77 19-40 48-57 75-44 34 17 31 56 5 93-20 28-45 44-74 57-3-18-8-34-15-47Z" fill="url(#petalA)"/>
+    <path d="M236 281c-49-2-94-16-111-53-16-34-3-63 25-66 32-4 60 23 76 64-4-48 12-81 43-82 35-1 54 32 47 77-5 34-22 60-47 84-10-10-20-18-33-24Z" fill="url(#petalB)"/>
+    <path d="M240 287c-50 13-98 12-123-18-22-26-17-56 7-67 27-13 60 4 87 37-18-42-13-75 13-84 30-10 57 13 65 54 7 33 0 62-15 93-13-5-25-10-34-15Z" fill="url(#petalA)"/>
+    <path d="M242 286c-38 28-80 43-111 27-28-14-33-41-14-60 21-20 56-18 91 2-31-30-39-61-18-78 24-19 57-7 78 26 18 27 23 56 20 90-17-2-31-4-46-7Z" fill="url(#petalB)"/>
+    <path d="M247 285c-22 38-54 70-89 68-29-2-45-24-36-49 10-28 41-42 82-39-42-14-62-39-50-64 14-29 49-31 82-9 27 17 43 43 53 76-16 6-29 11-42 17Z" fill="url(#petalA)"/>
+    <path d="M247 286c-4 43-21 84-53 96-27 10-50-3-50-30 0-30 24-54 63-66-45 3-72-13-70-41 2-32 33-47 72-37 32 8 56 27 79 56-13 10-25 17-41 22Z" fill="url(#petalB)"/>
+    <path d="M244 283c10 42 9 84-16 108-21 20-47 15-57-10-12-28 0-59 32-86-40 21-72 18-83-8-13-29 8-57 48-65 32-7 62 0 94 16-6 18-11 31-18 45Z" fill="url(#petalC)"/>
+    <path d="M242 278c-22-29-35-64-21-93 12-24 36-29 54-12 21 20 21 52 4 86 29-33 58-43 77-25 22 21 15 53-13 79-22 20-48 29-80 32-3-25-10-47-21-67Z" fill="url(#petalLight)"/>
+    <path d="M248 275c5-38 23-74 52-83 25-8 45 8 43 32-2 27-25 47-61 57 40 0 63 17 59 42-5 29-34 40-68 29-28-9-48-29-65-57 15-7 28-13 40-20Z" fill="url(#petalC)"/>
+    <path d="M243 280c22-26 50-43 76-35 22 7 30 27 18 45-14 21-41 28-72 18 32 20 43 43 27 62-18 20-45 15-68-8-19-19-27-43-30-72 19-1 34-4 49-10Z" fill="url(#petalLight)"/>
+    <path d="M241 280c29-12 57-13 76 2 17 14 17 33 1 44-19 13-43 9-67-9 20 27 20 50 0 61-22 12-43-1-56-29-10-22-10-46-3-71 19 4 34 5 49 2Z" fill="url(#petalC)"/>
+  </g>
+
+  <path d="M205 199c-12-27-9-46 2-58M225 229c4-30 15-50 34-61M193 247c-20-17-37-23-54-20M274 221c17-17 34-24 51-21" stroke="url(#gold)" stroke-linecap="round" stroke-width="2"/>
+  <path d="M240 254c-2-18 5-33 19-43 18 14 19 32 2 50-7 8-14 14-22 19-10-7-17-16-19-27-2-10 5-20 20-31Z" fill="#681B2B" stroke="#E1A298" stroke-opacity=".62" stroke-width="1.4"/>
+  <path d="M240 254c-1-13 5-24 17-32 9 11 8 22-2 34-5 6-10 11-16 15" stroke="#F0B9A8" stroke-linecap="round" stroke-opacity=".6" stroke-width="1.5"/>
+</svg>

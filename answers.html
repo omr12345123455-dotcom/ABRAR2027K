@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100d0b">
+  <title>إجابة الأسئلة | إلى أبرار</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="interior-page">
+  <div class="page-grain" aria-hidden="true"></div>
+  <header class="site-header">
+    <a class="wordmark" href="index.html" aria-label="العودة للرئيسية"><span class="wordmark-symbol">A</span><span>إلى <b class="heart-name">أبرار</b></span></a>
+    <nav class="site-nav" aria-label="التنقل الرئيسي">
+      <a href="rose.html">الوردة</a><a href="story.html">الحكاية</a><a href="questions.html">١٠٠ سؤال</a><a href="game.html">الصراحة والجرأة</a><a href="note.html">رسالة</a>
+    </nav>
+    <span class="header-edition">حكايتنا / ٠٢</span>
+  </header>
+
+  <main class="content-shell">
+    <a class="back-link" href="questions.html">← العودة إلى الأسئلة</a>
+    <section class="page-intro">
+      <p class="eyebrow">إجابات كتبتها <b class="heart-name">أبرار</b></p>
+      <h1>إجابة الأسئلة،<br><em>كما كتبتها.</em></h1>
+      <p>أدخل الرمز 44 وشوف إجاباتها من قسم إجابة الأسئلة، مباشرة من الموقع.</p>
+    </section>
+
+    <form class="answer-import simple-form" id="answer-import">
+      <label for="answer-code">الرمز السري</label>
+      <input id="answer-code" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="اكتب الرمز" required>
+      <button class="lux-button" type="submit">شوف إجاباتها <span>♥</span></button>
+      <p class="form-status" id="answer-status" aria-live="polite"></p>
+    </form>
+
+    <section class="answers-results" id="answers-results" hidden aria-live="polite">
+      <div class="results-heading">
+        <p class="eyebrow">من قلبها إليك</p>
+        <h2>إجابات الأسئلة <em>الكتوبة بقلبيها</em></h2>
+      </div>
+      <ol class="answer-list" id="answer-list"></ol>
+    </section>
+  </main>
+
+  <footer class="site-footer"><span>أجوبتها محفوظة مباشرة</span><a href="index.html">إلى <b class="heart-name">أبرار</b> ←</a></footer>
+  <script src="answers.js"></script>
+</body>
+</html>

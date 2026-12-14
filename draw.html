@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100d0b">
+  <title>نرسم سوا | إلى أبرار</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="interior-page">
+  <div class="page-grain" aria-hidden="true"></div>
+  <header class="site-header">
+    <a class="wordmark" href="index.html"><span class="wordmark-symbol">A</span><span>إلى <b class="heart-name">أبرار</b></span></a>
+    <nav class="site-nav" aria-label="التنقل الرئيسي">
+      <a href="heart.html">قلبي</a><a href="draw.html" aria-current="page">نرسم سوا</a><a href="media.html">الذكريات والأغاني</a>
+    </nav>
+    <span class="header-edition">لوحة / مشتركة</span>
+  </header>
+  <main class="draw-shell">
+    <a class="back-link" href="index.html">← العودة إلى الهدية</a>
+    <section class="page-intro draw-intro">
+      <p class="eyebrow">شغل الرسمة مع قلبك حتى لوكنتم بلدين مختلفين</p>
+      <h1>نرسم سوا،<br><em>بالبعد وبالقرب.</em></h1>
+    </section>
+    <section class="drawing-board">
+      <div class="drawing-tools">
+        <label>لون الرسم <input id="draw-color" type="color" value="#dca8ad"></label>
+        <label>حجم الخط <input id="draw-width" type="range" min="2" max="24" value="7"></label>
+        <button class="outline-button" id="undo-drawing" type="button">تراجع</button>
+        <button class="outline-button" id="clear-drawing" type="button">مسح اللوحة</button>
+        <p class="form-status" id="drawing-status" aria-live="polite"></p>
+      </div>
+      <canvas id="shared-drawing" aria-label="لوحة رسم مشتركة"></canvas>
+    </section>
+  </main>
+  <footer class="site-footer"><span>لوحة حكايتنا معًا</span><a href="index.html">إلى أبرار ←</a></footer>
+  <script src="draw.js"></script>
+</body>
+</html>

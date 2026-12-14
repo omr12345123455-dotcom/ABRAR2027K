@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100d0b">
+  <title>الذكريات والأغاني | إلى أبرار</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="interior-page">
+  <div class="page-grain" aria-hidden="true"></div>
+  <header class="site-header">
+    <a class="wordmark" href="index.html" aria-label="العودة للرئيسية"><span class="wordmark-symbol">A</span><span>إلى <b class="heart-name">أبرار</b></span></a>
+    <nav class="site-nav" aria-label="التنقل الرئيسي">
+      <a href="rose.html">الوردة</a><a href="heart.html">قلبي</a><a href="media.html" aria-current="page">الذكريات والأغاني</a>
+    </nav>
+    <span class="header-edition">ذكريات / ٠١</span>
+  </header>
+  <main class="content-shell media-shell">
+    <a class="back-link" href="index.html">← العودة إلى الهدية</a>
+    <section class="page-intro">
+      <p class="eyebrow">صور وأغاني تحكي حكايتنا</p>
+      <h1>ذكرياتنا،<br><em>وألحاننا.</em></h1>
+      <p>ضيفي حتى ست صور وست أغاني أو فيديوهات، وستظهر هنيك مباشرة على الموقع.</p>
+    </section>
+    <form class="media-uploader" id="media-uploader">
+      <div class="media-upload-group">
+        <label for="media-photos">صور الذكريات</label>
+        <input id="media-photos" type="file" accept="image/*" multiple>
+      </div>
+      <div class="media-upload-group">
+        <label for="media-songs">الأغاني</label>
+        <input id="media-songs" type="file" accept="audio/*" multiple>
+      </div>
+      <div class="media-upload-group">
+        <label for="media-videos">الفيديوهات</label>
+        <input id="media-videos" type="file" accept="video/*" multiple>
+      </div>
+      <button class="lux-button" type="submit">حفظ الذكريات والأغاني <span>♥</span></button>
+      <p class="form-status" id="media-status" aria-live="polite"></p>
+    </form>
+    <section class="media-results">
+      <div class="section-heading">
+        <p class="eyebrow">معرضنا الخاص</p>
+        <h2>صور <em>وألحان</em></h2>
+      </div>
+      <div class="media-photos-grid" id="media-photos-grid"></div>
+      <div class="media-songs-list" id="media-songs-list"></div>
+      <div class="media-videos-grid" id="media-videos-grid"></div>
+    </section>
+  </main>
+  <footer class="site-footer"><span>كل ذكرى إلها مكان بحياتنا</span><a href="index.html">إلى أبرار ←</a></footer>
+  <script src="media.js"></script>
+</body>
+</html>

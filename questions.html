@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100d0b">
+  <title>١٠٠ سؤال لنا | إلى أبرار</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="interior-page">
+  <div class="page-grain" aria-hidden="true"></div>
+  <header class="site-header">
+    <a class="wordmark" href="index.html" aria-label="العودة للرئيسية"><span class="wordmark-symbol">A</span><span>إلى <b class="heart-name">أبرار</b></span></a>
+    <nav class="site-nav" aria-label="التنقل الرئيسي">
+      <a href="rose.html">الوردة</a><a href="story.html">الحكاية</a><a href="questions.html" aria-current="page">١٠٠ سؤال</a><a href="game.html">الصراحة والجرأة</a><a href="note.html">رسالة</a>
+    </nav>
+    <span class="header-edition">حكايتنا / ٠١</span>
+  </header>
+
+  <main class="content-shell">
+    <a class="back-link" href="index.html">← العودة إلى الهدية</a>
+    <section class="page-intro">
+      <p class="eyebrow">حكاية من سؤال وجواب</p>
+      <h1>١٠٠ سؤال،<br><em>على مهل.</em></h1>
+      <p>جاوبي على قدّ ما بتحبي. كل إجابة تُحفظ تلقائيًا مباشرة، وهو يشوفها بالرمز 44 من جهازه.</p>
+    </section>
+
+    <section class="question-workspace" aria-labelledby="question-text">
+      <div class="question-topline">
+        <span id="question-number">السؤال ١ من ١٠٠</span>
+        <button class="text-button" id="clear-answers" type="button">مسح الإجابات من هذا الجهاز</button>
+      </div>
+      <progress id="question-progress" value="1" max="100" aria-label="التقدم في الأسئلة"></progress>
+      <p class="question-prompt" id="question-text" aria-live="polite"></p>
+      <label class="answer-label" for="answer-input">إجابتكِ، إذا حبيتي تكتبيها</label>
+      <textarea id="answer-input" rows="5" maxlength="4000" placeholder="خذي وقتك…"></textarea>
+      <div class="question-controls">
+        <button class="outline-button" id="previous-question" type="button">السابق</button>
+        <span class="save-state" id="save-state" aria-live="polite">إجابتك محفوظة على هذا الجهاز</span>
+        <button class="lux-button" id="next-question" type="button">السؤال التالي <span>←</span></button>
+      </div>
+    </section>
+
+    <section class="export-panel autosave-panel">
+      <div>
+        <p class="eyebrow">حفظ تلقائي</p>
+        <h2>إجاباتكِ <em>توصل له مباشرة.</em></h2>
+        <p>كل إجابة تُحفظ تلقائيًا على الموقع. هو يحتاج فقط إدخال الرمز <b>44</b> ليشوفها من أي هاتف أو جهاز.</p>
+      </div>
+      <div class="autosave-status-card">
+        <span class="autosave-heart" aria-hidden="true">♥</span>
+        <strong>الحفظ التلقائي شغّال</strong>
+        <p id="export-status" class="form-status" aria-live="polite">عم نحفظ إجاباتكِ الآن…</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><span>خصوصيتكِ أولًا</span><a href="answers.html">شوف أجوبتها بالرمز 44 ←</a></footer>
+
+  <script src="questions.js"></script>
+</body>
+</html>

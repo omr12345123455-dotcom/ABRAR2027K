@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100d0b">
+  <title>قلبي لأبرار</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="interior-page">
+  <div class="page-grain" aria-hidden="true"></div>
+  <header class="site-header">
+    <a class="wordmark" href="index.html" aria-label="العودة للرئيسية"><span class="wordmark-symbol">A</span><span>إلى <b class="heart-name">أبرار</b></span></a>
+    <nav class="site-nav" aria-label="التنقل الرئيسي">
+      <a href="rose.html">الوردة</a><a href="heart.html" aria-current="page">قلبي</a><a href="media.html">الذكريات والأغاني</a>
+    </nav>
+    <span class="header-edition">قلب / ٠١</span>
+  </header>
+  <main class="heart-page">
+    <a class="back-link" href="index.html">← العودة إلى الهدية</a>
+    <section class="heart-stage" aria-label="قلب لأبرار">
+      <div class="drawn-heart" aria-hidden="true">
+        <svg viewBox="0 0 320 290" role="img" aria-label="قلب لأبرار">
+          <defs>
+            <linearGradient id="heartGradient" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#f2d8d2"/>
+              <stop offset=".42" stop-color="#be6a78"/>
+              <stop offset="1" stop-color="#6f1f37"/>
+            </linearGradient>
+            <filter id="heartGlow" x="-40%" y="-40%" width="180%" height="180%">
+              <feGaussianBlur stdDeviation="7" result="blur"/>
+              <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+          <path class="heart-fill" d="M160 262 C135 238 30 166 30 82 C30 27 92 7 132 40 C149 54 157 68 160 78 C163 68 171 54 188 40 C228 7 290 27 290 82 C290 166 185 238 160 262Z" fill="url(#heartGradient)" filter="url(#heartGlow)"/>
+          <path class="heart-shine" d="M73 69 C89 42 116 43 131 58" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".55"/>
+          <text x="160" y="150" text-anchor="middle" class="heart-svg-name">أبرار</text>
+          <text x="160" y="184" text-anchor="middle" class="heart-svg-small">قلبي إلك وحدك</text>
+        </svg>
+      </div>
+      <p class="heart-message">أبرار، قلبي إلك وحدك <span>🤍</span></p>
+      <div class="heart-love-lines">
+        <button type="button" id="love-no" data-heart-love="البحر 🌊">لا</button>
+        <button type="button" id="love-yes">نعم 🤍</button>
+      </div>
+      <p class="heart-love-result" id="heart-love-result">اختاري قد إيش بحبك…</p>
+    </section>
+  </main>
+  <footer class="site-footer"><span>قلب مرسوم بحب لأبرار</span><a href="media.html">الذكريات والأغاني ←</a></footer>
+  <script src="heart.js"></script>
+</body>
+</html>
